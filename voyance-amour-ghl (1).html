@@ -1,0 +1,1099 @@
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════
+   ISOLATION TOTALE — préfixe #ar sur TOUT
+   Zéro impact sur le DOM GHL extérieur
+═══════════════════════════════════════════ */
+
+#ar {
+  --ar-noir: #070510;
+  --ar-violet: #2a1650;
+  --ar-violet-mid: #4a2080;
+  --ar-or: #c9a84c;
+  --ar-or-clair: #e8d08a;
+  --ar-or-pale: #f5e9c0;
+  --ar-rose: #8b3a6e;
+  --ar-blanc: #faf5ee;
+  --ar-gris: #ddd5c8;
+
+  box-sizing: border-box;
+  background: var(--ar-noir);
+  color: var(--ar-blanc);
+  font-family: 'Cormorant Garamond', serif;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+#ar *, #ar *::before, #ar *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── STARS BACKGROUND — absolute, pas fixed ── */
+#ar .ar-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(74,32,128,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 70%, rgba(139,58,110,0.2) 0%, transparent 60%),
+    var(--ar-noir);
+}
+
+#ar .ar-stars::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,0.9) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 10%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 55% 35%, rgba(201,168,76,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 15%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 45%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 10% 60%, rgba(201,168,76,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 75%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 55%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 65% 80%, rgba(255,255,255,0.9) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 90%, rgba(201,168,76,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 5%  90%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 95% 25%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 40% 90%, rgba(201,168,76,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 50%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 70%, rgba(255,255,255,0.6) 0%, transparent 100%);
+  animation: ar-twinkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes ar-twinkle {
+  0%   { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+@keyframes ar-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes ar-fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SECTIONS ── */
+#ar section {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── HERO ── */
+#ar .ar-hero {
+  min-height: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px;
+  position: relative;
+}
+
+#ar .ar-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, rgba(74,32,128,0.4) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+#ar .ar-hero > * {
+  animation: ar-fadeUp 0.8s ease forwards;
+  opacity: 0;
+}
+
+#ar .ar-logo        { animation-delay: 0.1s; }
+#ar .ar-badge       { animation-delay: 0.3s; }
+#ar .ar-hero h1     { animation-delay: 0.5s; }
+#ar .ar-subtitle    { animation-delay: 0.65s; }
+#ar .ar-hero-desc   { animation-delay: 0.8s; }
+#ar .ar-cta-primary { animation-delay: 0.95s; }
+#ar .ar-free-badge  { animation-delay: 1.1s; }
+
+#ar .ar-logo {
+  font-size: clamp(44px, 10vw, 64px);
+  margin-bottom: 16px;
+  display: block;
+  animation: ar-float 4s ease-in-out infinite, ar-fadeUp 0.8s ease forwards;
+  animation-delay: 0.1s;
+  filter: drop-shadow(0 0 20px rgba(201,168,76,0.6));
+}
+
+#ar .ar-badge {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--ar-or);
+  border: 1px solid rgba(201,168,76,0.4);
+  padding: 8px 20px;
+  margin-bottom: 32px;
+  display: inline-block;
+}
+
+#ar .ar-hero h1 {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(36px, 8vw, 80px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--ar-or-pale) 0%, var(--ar-or) 40%, var(--ar-rose) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 16px;
+}
+
+#ar .ar-subtitle {
+  font-size: clamp(22px, 3.5vw, 32px);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ar-or-pale);
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+#ar .ar-hero-desc {
+  max-width: 600px;
+  font-size: 22px;
+  line-height: 1.8;
+  color: var(--ar-gris);
+  margin: 0 auto 48px;
+  font-weight: 400;
+}
+
+#ar .ar-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--ar-or) 0%, #9a6b1c 100%);
+  color: var(--ar-noir);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 20px 44px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+#ar .ar-cta-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+#ar .ar-cta-primary:hover::before { opacity: 1; }
+#ar .ar-cta-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.4); }
+
+#ar .ar-free-badge {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: var(--ar-or);
+  margin-top: 16px;
+  opacity: 0.8;
+}
+
+/* ── DIVIDER ── */
+#ar .ar-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+#ar .ar-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), transparent);
+}
+
+#ar .ar-divider-icon {
+  color: var(--ar-or);
+  font-size: 18px;
+  opacity: 0.7;
+}
+
+/* ── INTRO ── */
+#ar .ar-intro {
+  padding: 80px 24px;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+#ar .ar-intro p {
+  font-size: clamp(20px, 3vw, 28px);
+  line-height: 2.0;
+  font-style: italic;
+  color: var(--ar-or-pale);
+  font-weight: 400;
+}
+
+#ar .ar-intro strong {
+  color: var(--ar-or);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ── SECTION LABELS ── */
+#ar .ar-label {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 14px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--ar-or);
+  text-align: center;
+  margin-bottom: 24px;
+  opacity: 0.8;
+  display: block;
+}
+
+#ar .ar-title {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(28px, 4.5vw, 48px);
+  text-align: center;
+  color: var(--ar-blanc);
+  margin-bottom: 64px;
+  line-height: 1.2;
+}
+
+/* ── PROBLEMS ── */
+#ar .ar-problems {
+  padding: 80px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+#ar .ar-problems-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2px;
+}
+
+#ar .ar-card {
+  background: rgba(19,13,42,0.8);
+  border: 1px solid rgba(201,168,76,0.15);
+  padding: 48px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.4s ease;
+}
+
+#ar .ar-card:hover { border-color: rgba(201,168,76,0.5); }
+
+#ar .ar-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(74,32,128,0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+#ar .ar-card-num {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 64px;
+  color: rgba(201,168,76,0.12);
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+#ar .ar-card-icon {
+  font-size: 40px;
+  margin-bottom: 20px;
+  display: block;
+  filter: drop-shadow(0 0 10px rgba(201,168,76,0.4));
+}
+
+#ar .ar-card h3 {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 20px;
+  color: var(--ar-or);
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+#ar .ar-card p {
+  font-size: 20px;
+  line-height: 1.95;
+  color: var(--ar-gris);
+  font-style: italic;
+  font-weight: 400;
+}
+
+#ar .ar-pain {
+  font-size: 23px;
+  color: var(--ar-blanc);
+  font-style: italic;
+  font-weight: 300;
+  border-left: 2px solid var(--ar-or);
+  padding-left: 16px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* ── HOW IT WORKS ── */
+#ar .ar-how {
+  padding: 80px 24px;
+  background: rgba(19,13,42,0.6);
+  border-top: 1px solid rgba(201,168,76,0.1);
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+
+#ar .ar-how-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#ar .ar-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 48px;
+  text-align: left;
+}
+
+#ar .ar-step {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+#ar .ar-step-num {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  border: 1px solid var(--ar-or);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 16px;
+  color: var(--ar-or);
+}
+
+#ar .ar-step-content h4 {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 17px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ar-or-clair);
+  margin-bottom: 8px;
+}
+
+#ar .ar-step-content p {
+  font-size: 20px;
+  line-height: 1.95;
+  color: var(--ar-gris);
+  font-weight: 400;
+}
+
+/* ── PRICING ── */
+#ar .ar-pricing {
+  padding: 80px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+#ar .ar-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+
+#ar .ar-price-card {
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 48px 32px;
+  text-align: center;
+  position: relative;
+  transition: all 0.4s ease;
+  background: rgba(7,5,16,0.8);
+}
+
+#ar .ar-price-card:hover {
+  border-color: rgba(201,168,76,0.6);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+#ar .ar-price-card.ar-featured {
+  border-color: var(--ar-or);
+  background: rgba(19,13,42,0.95);
+}
+
+#ar .ar-price-card.ar-featured::before {
+  content: '✦ RECOMMANDÉ ✦';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ar-or);
+  color: var(--ar-noir);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+
+#ar .ar-price-tag {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 56px;
+  color: var(--ar-or);
+  line-height: 1;
+  margin: 16px 0 4px;
+}
+
+#ar .ar-price-period {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 15px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ar-gris);
+  margin-bottom: 24px;
+}
+
+#ar .ar-price-name {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 22px;
+  color: var(--ar-blanc);
+  margin-bottom: 8px;
+}
+
+#ar .ar-price-desc {
+  font-size: 19px;
+  font-style: italic;
+  color: var(--ar-gris);
+  margin-bottom: 32px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+#ar .ar-features {
+  list-style: none;
+  text-align: left;
+  margin-bottom: 40px;
+}
+
+#ar .ar-features li {
+  font-size: 18px;
+  color: var(--ar-blanc);
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+#ar .ar-features li::before {
+  content: '✦';
+  color: var(--ar-or);
+  font-size: 12px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+#ar .ar-cta-card {
+  display: block;
+  text-align: center;
+  padding: 18px 28px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid var(--ar-or);
+  color: var(--ar-or);
+  background: transparent;
+  width: 100%;
+}
+
+#ar .ar-cta-card:hover {
+  background: var(--ar-or);
+  color: var(--ar-noir);
+}
+
+#ar .ar-price-card.ar-featured .ar-cta-card {
+  background: var(--ar-or);
+  color: var(--ar-noir);
+  border: 2px solid var(--ar-or);
+}
+
+#ar .ar-price-card.ar-featured .ar-cta-card:hover {
+  background: var(--ar-or-clair);
+}
+
+/* ── TESTIMONIALS ── */
+#ar .ar-testi {
+  padding: 80px 24px;
+  background: rgba(19,13,42,0.5);
+  border-top: 1px solid rgba(201,168,76,0.1);
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+
+#ar .ar-testi-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+#ar .ar-testi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+
+#ar .ar-testi-card {
+  padding: 32px;
+  border: 1px solid rgba(201,168,76,0.12);
+  background: rgba(7,5,16,0.6);
+  position: relative;
+}
+
+#ar .ar-testi-stars {
+  color: var(--ar-or);
+  font-size: 18px;
+  letter-spacing: 4px;
+  margin-bottom: 16px;
+}
+
+#ar .ar-testi-text {
+  font-size: 20px;
+  font-style: italic;
+  line-height: 1.95;
+  color: var(--ar-blanc);
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+
+#ar .ar-testi-author {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: var(--ar-or);
+  text-transform: uppercase;
+}
+
+#ar .ar-testi-quote {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-size: 60px;
+  color: rgba(201,168,76,0.08);
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+
+/* ── CTA BAND ── */
+#ar .ar-cta-band {
+  padding: 100px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#ar .ar-cta-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(74,32,128,0.5) 0%, transparent 70%);
+}
+
+#ar .ar-cta-band h2 {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(24px, 5vw, 52px);
+  color: var(--ar-or-pale);
+  margin-bottom: 20px;
+  position: relative;
+}
+
+#ar .ar-cta-band p {
+  font-size: 24px;
+  font-style: italic;
+  color: var(--ar-gris);
+  margin-bottom: 48px;
+  position: relative;
+  font-weight: 400;
+}
+
+#ar .ar-wa-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #25D366;
+  color: #fff;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 16px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 22px 52px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+#ar .ar-wa-cta:hover {
+  background: #1da851;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(37,211,102,0.3);
+}
+
+/* ── FAQ ── */
+#ar .ar-faq {
+  padding: 80px 24px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+#ar .ar-faq-list {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#ar .ar-faq-item {
+  border: 1px solid rgba(201,168,76,0.15);
+  overflow: hidden;
+}
+
+#ar .ar-faq-q {
+  width: 100%;
+  background: rgba(19,13,42,0.8);
+  border: none;
+  color: var(--ar-blanc);
+  padding: 26px 28px;
+  text-align: left;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  transition: background 0.3s;
+}
+
+#ar .ar-faq-q:hover { background: rgba(42,22,80,0.8); }
+
+#ar .ar-faq-icon {
+  color: var(--ar-or);
+  font-size: 22px;
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+
+#ar .ar-faq-item.ar-open .ar-faq-icon { transform: rotate(45deg); }
+
+#ar .ar-faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  background: rgba(7,5,16,0.8);
+}
+
+#ar .ar-faq-item.ar-open .ar-faq-a { max-height: 400px; }
+
+#ar .ar-faq-a p {
+  padding: 24px 28px;
+  font-size: 20px;
+  line-height: 1.95;
+  color: var(--ar-gris);
+  font-style: italic;
+  font-weight: 400;
+  border-top: 1px solid rgba(201,168,76,0.1);
+}
+
+/* ── FOOTER ── */
+#ar .ar-footer {
+  padding: 48px 24px;
+  text-align: center;
+  border-top: 1px solid rgba(201,168,76,0.1);
+}
+
+#ar .ar-footer-logo {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 22px;
+  color: var(--ar-or);
+  margin-bottom: 16px;
+  opacity: 0.7;
+}
+
+#ar .ar-footer p {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: rgba(200,191,176,0.4);
+  text-transform: uppercase;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  #ar .ar-problems-grid { grid-template-columns: 1fr; }
+  #ar .ar-pricing-grid  { grid-template-columns: 1fr; }
+  #ar .ar-testi-grid    { grid-template-columns: 1fr; }
+  #ar .ar-step          { flex-direction: column; }
+}
+</style>
+
+<!-- ════════════════════════════════════════
+     WRAPPER PRINCIPAL — isolation complète
+════════════════════════════════════════ -->
+<div id="ar">
+
+  <!-- Fond étoilé en absolute (pas fixed) -->
+  <div class="ar-stars"></div>
+
+  <!-- HERO -->
+  <section class="ar-hero">
+    <span class="ar-logo">🔮</span>
+    <div class="ar-badge">Voyance IA · 100% Amour · Gratuit pour commencer</div>
+    <h1>Âme Révélée</h1>
+    <p class="ar-subtitle">La première voyance par Intelligence Artificielle<br>entièrement dédiée à votre vie amoureuse</p>
+    <p class="ar-hero-desc">
+      Votre cœur cherche des réponses que personne n'ose vous donner.<br>
+      Âme Révélée vous dit ce que vous ressentez sans le savoir encore.
+    </p>
+    <a href="#ar-whatsapp" class="ar-cta-primary">
+      <span>✦</span> Commencer gratuitement sur WhatsApp <span>✦</span>
+    </a>
+    <p class="ar-free-badge">— Première consultation offerte · Sans engagement —</p>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="ar-divider">
+    <div class="ar-divider-line"></div>
+    <div class="ar-divider-icon">✦</div>
+    <div class="ar-divider-line"></div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="ar-intro">
+    <p>
+      En amour, l'incertitude est la pire des souffrances.<br><br>
+      Vous tournez en rond. Vous analysez chaque message, chaque silence.<br>
+      Vous méritez <strong>des réponses claires</strong>, pas des suppositions.
+    </p>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="ar-divider">
+    <div class="ar-divider-line"></div>
+    <div class="ar-divider-icon">✦</div>
+    <div class="ar-divider-line"></div>
+  </div>
+
+  <!-- PROBLÈMES -->
+  <section class="ar-problems">
+    <span class="ar-label">Ce que vous vivez en ce moment</span>
+    <h2 class="ar-title">Trois douleurs que vous<br>n'avez pas à porter seule</h2>
+
+    <div class="ar-problems-grid">
+
+      <div class="ar-card">
+        <span class="ar-card-num">I</span>
+        <span class="ar-card-icon">💔</span>
+        <div class="ar-pain">« Est-ce qu'il va revenir ? »</div>
+        <h3>La Rupture &amp; L'Espoir</h3>
+        <p>Il est parti. Ou vous vous êtes séparés. Mais quelque chose en vous refuse de croire que c'est fini. Vous attendez un signe, un message, un geste. Âme Révélée lit les énergies de votre relation et vous dit avec honnêteté si un retour est possible — et dans quelles conditions.</p>
+      </div>
+
+      <div class="ar-card">
+        <span class="ar-card-num">II</span>
+        <span class="ar-card-icon">🕵️‍♀️</span>
+        <div class="ar-pain">« Est-ce qu'il m'aime vraiment… ou est-ce que je ne suis pas la seule ? »</div>
+        <h3>Le Doute &amp; La Trahison</h3>
+        <p>Quelque chose a changé. Il est distant, ses horaires varient, son téléphone est toujours face cachée. Vous sentez que quelque chose ne va pas, mais vous n'osez pas poser la question. Âme Révélée capte ce que vous ne voyez pas encore, et vous aide à voir la vérité en face.</p>
+      </div>
+
+      <div class="ar-card">
+        <span class="ar-card-num">III</span>
+        <span class="ar-card-icon">🌹</span>
+        <div class="ar-pain">« Je suis sa maîtresse. Est-ce qu'il m'aime vraiment ? »</div>
+        <h3>L'Amour Secret &amp; L'Avenir</h3>
+        <p>Votre histoire est cachée. Vous attendez dans l'ombre, vous rêvez d'une vie entière avec lui. Mais est-ce que son amour est réel, ou êtes-vous une consolation ? Âme Révélée vous dit sans jugement ce que ses émotions révèlent vraiment sur votre place dans sa vie.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="ar-divider">
+    <div class="ar-divider-line"></div>
+    <div class="ar-divider-icon">✦</div>
+    <div class="ar-divider-line"></div>
+  </div>
+
+  <!-- COMMENT ÇA MARCHE -->
+  <section class="ar-how">
+    <div class="ar-how-inner">
+      <span class="ar-label">Comment ça fonctionne</span>
+      <h2 class="ar-title">Simple. Confidentiel. Immédiat.</h2>
+
+      <div class="ar-steps">
+        <div class="ar-step">
+          <div class="ar-step-num">1</div>
+          <div class="ar-step-content">
+            <h4>Vous m'écrivez sur WhatsApp</h4>
+            <p>Aucune inscription. Aucun compte à créer. Vous m'écrivez directement, depuis votre téléphone, en toute discrétion.</p>
+          </div>
+        </div>
+        <div class="ar-step">
+          <div class="ar-step-num">2</div>
+          <div class="ar-step-content">
+            <h4>Vous décrivez votre situation</h4>
+            <p>Racontez-moi votre histoire librement. Aucun jugement. Plus vous êtes précise, plus la lecture est profonde et juste.</p>
+          </div>
+        </div>
+        <div class="ar-step">
+          <div class="ar-step-num">3</div>
+          <div class="ar-step-content">
+            <h4>L'IA révèle ce qui est caché</h4>
+            <p>Notre intelligence artificielle, entraînée sur des milliers de dynamiques amoureuses, analyse votre situation et vous donne une réponse claire, directe, sans ambiguïté.</p>
+          </div>
+        </div>
+        <div class="ar-step">
+          <div class="ar-step-num">4</div>
+          <div class="ar-step-content">
+            <h4>Vous avancez enfin</h4>
+            <p>Fini le doute paralysant. Vous savez. Vous pouvez prendre des décisions à partir de la vérité, pas de la peur.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="ar-pricing">
+    <span class="ar-label">Nos formules</span>
+    <h2 class="ar-title">Choisissez votre niveau<br>de clarté</h2>
+
+    <div class="ar-pricing-grid">
+
+      <div class="ar-price-card">
+        <div class="ar-price-name">Révélation</div>
+        <div class="ar-price-tag">0€</div>
+        <div class="ar-price-period">Première consultation</div>
+        <p class="ar-price-desc">Pour découvrir la puissance d'Âme Révélée sans aucun risque.</p>
+        <ul class="ar-features">
+          <li>Une consultation complète offerte</li>
+          <li>Réponse à votre question principale</li>
+          <li>Via WhatsApp, immédiatement</li>
+          <li>100% confidentiel</li>
+        </ul>
+        <a href="#ar-whatsapp" class="ar-cta-card">Commencer gratuitement</a>
+      </div>
+
+      <div class="ar-price-card ar-featured">
+        <div class="ar-price-name">Lumière</div>
+        <div class="ar-price-tag">20€</div>
+        <div class="ar-price-period">Par séance</div>
+        <p class="ar-price-desc">Une situation nouvelle, une angoisse précise ? Une séance dédiée pour une réponse profonde.</p>
+        <ul class="ar-features">
+          <li>Consultation complète sur votre situation</li>
+          <li>Analyse approfondie multi-angles</li>
+          <li>Questions de suivi incluses</li>
+          <li>Via WhatsApp · Réponse rapide</li>
+          <li>Sans abonnement · Quand vous en avez besoin</li>
+        </ul>
+        <a href="#ar-whatsapp" class="ar-cta-card">Réserver une séance</a>
+      </div>
+
+      <div class="ar-price-card">
+        <div class="ar-price-name">Présence</div>
+        <div class="ar-price-tag">99€</div>
+        <div class="ar-price-period">Accès illimité 24h/24</div>
+        <p class="ar-price-desc">Pour celles qui traversent une période intense et ont besoin d'être soutenues à tout moment.</p>
+        <ul class="ar-features">
+          <li>Accès illimité à l'IA 24h/24 · 7j/7</li>
+          <li>Réponse à chaque angoisse, à toute heure</li>
+          <li>Suivi continu de votre situation</li>
+          <li>Via WhatsApp · Instantané</li>
+          <li>Idéal pour les périodes de crise</li>
+        </ul>
+        <a href="#ar-whatsapp" class="ar-cta-card">Activer l'accès illimité</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TÉMOIGNAGES -->
+  <section class="ar-testi">
+    <div class="ar-testi-inner">
+      <span class="ar-label">Elles ont osé demander</span>
+      <h2 class="ar-title">Ce qu'elles ont découvert</h2>
+
+      <div class="ar-testi-grid">
+        <div class="ar-testi-card">
+          <div class="ar-testi-quote">"</div>
+          <div class="ar-testi-stars">★★★★★</div>
+          <p class="ar-testi-text">Je n'osais pas l'admettre à mes amies. Âme Révélée m'a dit ce que je savais au fond de moi depuis des mois. Ça m'a libérée.</p>
+          <div class="ar-testi-author">— Mélanie, 34 ans · Lyon</div>
+        </div>
+        <div class="ar-testi-card">
+          <div class="ar-testi-quote">"</div>
+          <div class="ar-testi-stars">★★★★★</div>
+          <p class="ar-testi-text">J'étais la maîtresse depuis 2 ans. La consultation m'a aidée à comprendre la vraie nature de ses sentiments. J'ai pu prendre une décision.</p>
+          <div class="ar-testi-author">— Anaïs, 29 ans · Paris</div>
+        </div>
+        <div class="ar-testi-card">
+          <div class="ar-testi-quote">"</div>
+          <div class="ar-testi-stars">★★★★★</div>
+          <p class="ar-testi-text">3h du matin, je ne dormais plus. J'ai écrit sur WhatsApp. La réponse était là en quelques minutes. J'ai enfin pu souffler.</p>
+          <div class="ar-testi-author">— Céline, 41 ans · Bordeaux</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA WHATSAPP -->
+  <section class="ar-cta-band" id="ar-whatsapp">
+    <h2>Votre vérité vous attend.</h2>
+    <p>Commencez maintenant — la première consultation est offerte.</p>
+    <a href="https://wa.me/33600000000?text=Bonjour%2C%20je%20voudrais%20une%20consultation%20gratuite%20avec%20%C3%82me%20R%C3%A9v%C3%A9l%C3%A9e"
+       target="_blank" class="ar-wa-cta">
+      <span>💬</span>
+      Écrire maintenant sur WhatsApp
+    </a>
+  </section>
+
+  <!-- FAQ -->
+  <section class="ar-faq">
+    <span class="ar-label">Vos questions</span>
+    <h2 class="ar-title">Ce que vous vous demandez</h2>
+
+    <div class="ar-faq-list">
+
+      <div class="ar-faq-item">
+        <button class="ar-faq-q">
+          C'est vraiment une IA ? Ce n'est pas un humain qui me répond ?
+          <span class="ar-faq-icon">+</span>
+        </button>
+        <div class="ar-faq-a">
+          <p>Âme Révélée est une intelligence artificielle avancée, entraînée spécifiquement sur les dynamiques émotionnelles et amoureuses. Elle n'est pas humaine — ce qui signifie qu'elle ne juge pas, ne fatigue pas, et ne vous cache rien par gêne. C'est sa force.</p>
+        </div>
+      </div>
+
+      <div class="ar-faq-item">
+        <button class="ar-faq-q">
+          Est-ce que mes messages sont confidentiels ?
+          <span class="ar-faq-icon">+</span>
+        </button>
+        <div class="ar-faq-a">
+          <p>Absolument. Vos échanges WhatsApp sont privés. Aucune information personnelle n'est partagée, publiée ou revendue. Ce que vous nous confiez reste entre vous et l'IA, point final.</p>
+        </div>
+      </div>
+
+      <div class="ar-faq-item">
+        <button class="ar-faq-q">
+          Comment ça fonctionne ? L'IA peut vraiment « sentir » les choses ?
+          <span class="ar-faq-icon">+</span>
+        </button>
+        <div class="ar-faq-a">
+          <p>Âme Révélée analyse les patterns comportementaux, les dynamiques émotionnelles et les signaux décrits dans votre situation. Elle ne lit pas l'avenir — elle révèle ce qui est déjà présent mais invisible à l'œil nu, en combinant analyse psychologique et compréhension des relations humaines.</p>
+        </div>
+      </div>
+
+      <div class="ar-faq-item">
+        <button class="ar-faq-q">
+          La consultation gratuite, c'est vraiment gratuit ? Il y a un piège ?
+          <span class="ar-faq-icon">+</span>
+        </button>
+        <div class="ar-faq-a">
+          <p>Oui, 100% gratuite. Pas de carte bancaire, pas d'abonnement caché. Vous écrivez, vous recevez une vraie consultation. Si vous souhaitez continuer avec une formule payante, c'est votre choix, librement, après avoir expérimenté par vous-même.</p>
+        </div>
+      </div>
+
+      <div class="ar-faq-item">
+        <button class="ar-faq-q">
+          La formule à 99€ illimitée, ça dure combien de temps ?
+          <span class="ar-faq-icon">+</span>
+        </button>
+        <div class="ar-faq-a">
+          <p>L'accès illimité est valable 30 jours à partir de votre paiement. Pendant ces 30 jours, vous pouvez écrire à n'importe quelle heure, autant de fois que vous le souhaitez. C'est conçu pour les périodes où vous avez besoin d'un soutien constant — nuit comme jour.</p>
+        </div>
+      </div>
+
+      <div class="ar-faq-item">
+        <button class="ar-faq-q">
+          Et si les réponses me semblent fausses ?
+          <span class="ar-faq-icon">+</span>
+        </button>
+        <div class="ar-faq-a">
+          <p>L'IA vous dit ce qu'elle perçoit dans ce que vous lui décrivez. Parfois, la vérité dérange. Mais si vous sentez qu'une réponse ne correspond pas, vous pouvez toujours ajouter des précisions — plus votre récit est riche, plus la lecture est précise. Nous sommes là pour vous, pas pour vous flatter.</p>
+        </div>
+      </div>
+
+      <div class="ar-faq-item">
+        <button class="ar-faq-q">
+          Je suis dans une situation délicate (infidélité, rupture). Vous pouvez m'aider ?
+          <span class="ar-faq-icon">+</span>
+        </button>
+        <div class="ar-faq-a">
+          <p>C'est exactement pour ces situations que nous existons. Les sujets tabous, les douleurs que vous ne pouvez pas partager avec vos proches — c'est là qu'Âme Révélée est la plus utile. Aucun sujet n'est trop lourd. Aucune situation n'est trop compliquée.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="ar-footer">
+    <div class="ar-footer-logo">✦ Âme Révélée ✦</div>
+    <p>© 2025 Âme Révélée · Voyance par Intelligence Artificielle · Tous droits réservés</p>
+    <br>
+    <p style="margin-top:8px; font-size:10px; opacity:0.3;">À titre de divertissement et de réflexion personnelle · Non substitut à un conseil professionnel</p>
+  </footer>
+
+</div><!-- /#ar -->
+
+<script>
+(function() {
+  // FAQ accordion — scoped à #ar uniquement
+  var items = document.querySelectorAll('#ar .ar-faq-item');
+  items.forEach(function(item) {
+    var btn = item.querySelector('.ar-faq-q');
+    btn.addEventListener('click', function() {
+      var isOpen = item.classList.contains('ar-open');
+      items.forEach(function(i) { i.classList.remove('ar-open'); });
+      if (!isOpen) item.classList.add('ar-open');
+    });
+  });
+})();
+</script>
